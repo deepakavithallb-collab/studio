@@ -57,10 +57,12 @@ export default function Home() {
                 </Link>
               </SidebarMenuItem>
               <SidebarMenuItem>
-                <SidebarMenuButton tooltip="Fertilizers">
-                  <Droplets />
-                  <span>Fertilizers</span>
-                </SidebarMenuButton>
+                <Link href="/fertilizers">
+                  <SidebarMenuButton tooltip="Fertilizers">
+                    <Droplets />
+                    <span>Fertilizers</span>
+                  </SidebarMenuButton>
+                </Link>
               </SidebarMenuItem>
               <SidebarMenuItem>
                 <Link href="/stocks">
