@@ -81,10 +81,12 @@ export default function Home() {
                 </Link>
               </SidebarMenuItem>
               <SidebarMenuItem>
-                <SidebarMenuButton tooltip="Awareness Programs">
-                  <Megaphone />
-                  <span>Awareness Programs</span>
-                </SidebarMenuButton>
+                <Link href="/awareness-programs">
+                  <SidebarMenuButton tooltip="Awareness Programs">
+                    <Megaphone />
+                    <span>Awareness Programs</span>
+                  </SidebarMenuButton>
+                </Link>
               </SidebarMenuItem>
               <SidebarMenuItem>
                 <Link href="/subsidy">
