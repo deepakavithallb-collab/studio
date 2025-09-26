@@ -1,6 +1,9 @@
 "use client";
 
+import { useState } from "react";
 import { Header } from "@/components/header";
+import { LogoGeneratorForm } from "@/components/logo-generator-form";
+import { LogoGallery } from "@/components/logo-gallery";
 import {
   SidebarProvider,
   Sidebar,
@@ -27,6 +30,13 @@ import {
 } from "lucide-react";
 
 export default function Home() {
+  const [logos, setLogos] = useState<string[]>([]);
+  const [isLoading, setIsLoading] = useState(false);
+
+  const handleLogoGenerated = (logoDataUri: string) => {
+    setLogos((prevLogos) => [logoDataUri, ...prevLogos]);
+  };
+
   return (
     <SidebarProvider>
       <div className="min-h-screen flex flex-col md:flex-row bg-background">
@@ -99,7 +109,9 @@ export default function Home() {
             </SidebarMenu>
           </SidebarContent>
           <SidebarFooter>
-            <p className="px-4 text-xs text-muted-foreground">Powered by GenAI</p>
+            <p className="px-4 text-xs text-muted-foreground">
+              Powered by GenAI
+            </p>
           </SidebarFooter>
         </Sidebar>
 
@@ -109,14 +121,15 @@ export default function Home() {
               <SidebarTrigger />
               <Header />
             </div>
-            <div className="flex h-full min-h-[calc(100vh-200px)] items-center justify-center rounded-lg border-2 border-dashed border-border bg-card/20">
-              <div className="text-center p-8">
-                <h3 className="text-lg font-semibold text-foreground">
-                  Welcome Farmer!
-                </h3>
-                <p className="mt-2 text-sm text-muted-foreground">
-                  Select a feature from the sidebar to get started.
-                </p>
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
+              <div className="lg:col-span-1">
+                <LogoGeneratorForm
+                  onLogoGenerated={handleLogoGenerated}
+                  setIsLoading={setIsLoading}
+                />
+              </div>
+              <div className="lg:col-span-2">
+                <LogoGallery logos={logos} isLoading={isLoading} />
               </div>
             </div>
           </main>
