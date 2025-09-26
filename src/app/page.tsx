@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -48,10 +49,12 @@ export default function Home() {
             </SidebarHeader>
             <SidebarMenu>
               <SidebarMenuItem>
-                <SidebarMenuButton tooltip="Climate Changes">
-                  <CloudSun />
-                  <span>Climate Changes</span>
-                </SidebarMenuButton>
+                <Link href="/climate">
+                  <SidebarMenuButton tooltip="Climate Changes">
+                    <CloudSun />
+                    <span>Climate Changes</span>
+                  </SidebarMenuButton>
+                </Link>
               </SidebarMenuItem>
               <SidebarMenuItem>
                 <SidebarMenuButton tooltip="Fertilizers">
