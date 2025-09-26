@@ -1,1 +1,5 @@
-// Flows will be imported for their side effects in this file.
+import { config } from 'dotenv';
+config();
+
+import '@/ai/flows/incorporate-user-choices-into-logo.ts';
+import '@/ai/flows/generate-logo-from-prompt.ts';
