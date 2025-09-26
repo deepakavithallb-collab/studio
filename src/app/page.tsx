@@ -99,10 +99,12 @@ export default function Home() {
                 </Link>
               </SidebarMenuItem>
               <SidebarMenuItem>
-                <SidebarMenuButton tooltip="Demand & Supply">
-                  <LineChart />
-                  <span>Demand & Supply</span>
-                </SidebarMenuButton>
+                <Link href="/demand-supply">
+                  <SidebarMenuButton tooltip="Demand & Supply">
+                    <LineChart />
+                    <span>Demand & Supply</span>
+                  </SidebarMenuButton>
+                </Link>
               </SidebarMenuItem>
               <SidebarMenuItem>
                 <SidebarMenuButton tooltip="Price">
