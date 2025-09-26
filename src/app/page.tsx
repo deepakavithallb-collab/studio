@@ -109,10 +109,12 @@ export default function Home() {
                 </Link>
               </SidebarMenuItem>
               <SidebarMenuItem>
-                <SidebarMenuButton tooltip="Price">
-                  <Coins />
-                  <span>Price</span>
-                </SidebarMenuButton>
+                 <Link href="/price">
+                    <SidebarMenuButton tooltip="Price">
+                      <Coins />
+                      <span>Price</span>
+                    </SidebarMenuButton>
+                 </Link>
               </SidebarMenuItem>
               <SidebarMenuItem>
                 <SidebarMenuButton tooltip="Discounts">
