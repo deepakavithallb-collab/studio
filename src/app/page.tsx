@@ -78,10 +78,12 @@ export default function Home() {
                 </SidebarMenuButton>
               </SidebarMenuItem>
               <SidebarMenuItem>
-                <SidebarMenuButton tooltip="Subsidy">
-                  <Landmark />
-                  <span>Subsidy</span>
-                </SidebarMenuButton>
+                <Link href="/subsidy">
+                  <SidebarMenuButton tooltip="Subsidy">
+                    <Landmark />
+                    <span>Subsidy</span>
+                  </SidebarMenuButton>
+                </Link>
               </SidebarMenuItem>
               <SidebarMenuItem>
                 <Link href="/utility-scanner">
