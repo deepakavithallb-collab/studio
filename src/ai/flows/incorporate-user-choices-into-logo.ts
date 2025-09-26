@@ -43,12 +43,15 @@ const prompt = ai.definePrompt({
   name: 'generateLogoWithChoicesPrompt',
   input: {schema: GenerateLogoWithChoicesInputSchema},
   output: {schema: GenerateLogoWithChoicesOutputSchema},
-  prompt: `Generate a logo that visually merges modern technology with Tamil Nadu\'s agricultural essence, incorporating a stylized paddy plant within a digital interface.
+  prompt: `Generate a logo for "Tamil Mann", an app for farmers in Tamil Nadu. The logo must visually merge modern technology with the region's agricultural heartland.
 
-The paddy plant style should be: {{{paddyPlantStyle}}}
-The interface style should be: {{{interfaceStyle}}}
+Incorporate these core themes based on the user's choices:
+- Agriculture Style: {{{paddyPlantStyle}}}
+- Technology Style: {{{interfaceStyle}}}
 
-The logo should use emerald green (#3CB371), desaturated light green (#F0FFF4), and golden yellow (#FFD700) as its primary colors.
+The logo should also subtly hint at data (like charts or graphs) and community. The overall feeling should be modern, trustworthy, and empowering.
+
+The logo must use emerald green (#3CB371), desaturated light green (#F0FFF4), and golden yellow (#FFD700) as its primary colors.
 
 Output the logo as a data URI.`,
 });
@@ -61,8 +64,11 @@ const generateLogoWithChoicesFlow = ai.defineFlow(
   },
   async input => {
     const {media} = await ai.generate({
-      prompt: prompt(input).prompt,
+      model: 'googleai/imagen-4.0-fast-generate-001',
+      prompt: `Generate a logo for "Tamil Mann", an app for farmers in Tamil Nadu. The logo must visually merge modern technology with the region's agricultural heartland. The agricultural style is ${input.paddyPlantStyle} and the technology style is ${input.interfaceStyle}. The logo should also subtly hint at data (like charts or graphs) and community. The overall feeling should be modern, trustworthy, and empowering. The logo must use emerald green (#3CB371), desaturated light green (#F0FFF4), and golden yellow (#FFD700) as its primary colors.`,
     });
     return {logoDataUri: media!.url!};
   }
 );
+
+    

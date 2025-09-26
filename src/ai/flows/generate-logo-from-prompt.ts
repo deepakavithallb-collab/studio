@@ -37,7 +37,15 @@ const prompt = ai.definePrompt({
   name: 'generateLogoFromPrompt',
   input: {schema: GenerateLogoFromPromptInputSchema},
   output: {schema: GenerateLogoFromPromptOutputSchema},
-  prompt: `Generate a logo that visually merges modern technology with Tamil Nadu\'s agricultural essence.  Include a stylized {{{paddyPlantStyle}}} paddy plant within a {{{interfaceStyle}}} digital interface.
+  prompt: `Generate a logo for "Tamil Mann", an app for farmers in Tamil Nadu. The logo should visually merge modern technology with the region's agricultural heartland.
+
+It must incorporate these core themes:
+- Agriculture: Represented by a stylized {{{paddyPlantStyle}}} paddy plant.
+- Technology: Represented by a {{{interfaceStyle}}} digital interface.
+- Data & Information: Hint at data through subtle chart lines or network nodes.
+- Community & Growth: Evoke a sense of support and prosperity.
+
+The overall feeling should be modern, trustworthy, and empowering for farmers.
 `,
 });
 
@@ -50,7 +58,7 @@ const generateLogoFromPromptFlow = ai.defineFlow(
   async input => {
     const {media} = await ai.generate({
       model: 'googleai/imagen-4.0-fast-generate-001',
-      prompt: `Generate a logo that visually merges modern technology with Tamil Nadu\'s agricultural essence.  Include a stylized ${input.paddyPlantStyle} paddy plant within a ${input.interfaceStyle} digital interface.`,
+      prompt: `Generate a logo for "Tamil Mann", an app for farmers in Tamil Nadu. The logo should visually merge modern technology with the region's agricultural heartland. It must incorporate a stylized ${input.paddyPlantStyle} paddy plant and a ${input.interfaceStyle} digital interface. Also, hint at data through subtle chart lines or network nodes, and evoke a sense of community, support and prosperity. The overall feeling should be modern, trustworthy, and empowering for farmers.`,
     });
 
     return {
@@ -58,3 +66,5 @@ const generateLogoFromPromptFlow = ai.defineFlow(
     };
   }
 );
+
+    
