@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { Header } from "@/components/header";
 import { LogoGeneratorForm } from "@/components/logo-generator-form";
 import { LogoGallery } from "@/components/logo-gallery";
@@ -83,10 +84,12 @@ export default function Home() {
                 </SidebarMenuButton>
               </SidebarMenuItem>
               <SidebarMenuItem>
-                <SidebarMenuButton tooltip="Utility Scanner">
-                  <QrCode />
-                  <span>Utility Scanner</span>
-                </SidebarMenuButton>
+                <Link href="/utility-scanner">
+                  <SidebarMenuButton tooltip="Utility Scanner">
+                    <QrCode />
+                    <span>Utility Scanner</span>
+                  </SidebarMenuButton>
+                </Link>
               </SidebarMenuItem>
               <SidebarMenuItem>
                 <SidebarMenuButton tooltip="Demand & Supply">
